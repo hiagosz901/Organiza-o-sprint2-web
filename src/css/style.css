@@ -1,1 +1,46 @@
-bo
+body{
+    font-family: arial;
+    background:#111;
+    color:white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 100vh;
+}
+
+.container{
+    width: 300px;
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+
+    border: 2px solid rgb(128, 128, 128);
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+
+}
+
+input{
+    margin-bottom: 10px;
+    padding: 10px;
+
+}
+
+button{
+    padding: 10px;
+    border: #111;
+    cursor: pointer;
+}
+
+
+
+.slide img{
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 10px;
+}

@@ -1,31 +1,117 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./src/css/style.css">
-    <title>Sprint2-web</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprint 2 - Web Development</title>
+  <link rel="stylesheet" href="src/css/style.css" />
 </head>
 <body>
-    <div class="container ">
 
-        <h1>Sistema de login</h1>
-        
-        <form id="formLogin">
-            <input type="text" id="email" placeholder="email">
-            <input type="password" id="senha"placeholder="senha">
-        </form>
-        <div class="botoes">
-        <button id="entrar">Entrar</button>
-        <button id="tema">Trocar de cor</button>
-        </div>
-        <div class="slider">
+  
+  <header>
+    <h1>Sprint 2 - Web Development</h1>
+    <p>Professor: Wellinton Cidade </p>
+    <nav>
+      <button onclick="mostrarSecao('login')">Login</button>
+      <button onclick="mostrarSecao('galeria')">Galeria</button>
+      <button onclick="mostrarSecao('eventos')">Eventos(DOM)</button>
+    </nav>
+  </header>
 
-            <img id="slide" src="">
+ 
+  <section id="login" class="secao ativa">
+    <h2>Seja <span>bem-vindo</span></h2>
 
-        </div>
+    <div class="formulario">
+      <label>Email:</label>
+      
+      <input type="text" id="email" placeholder="seu@email.com" />
+
+      <label>Senha:</label>
+      <input type="password" id="senha" placeholder="senha" />
+
+    
+      <button onclick="validarLogin()">Entrar</button>
+
+      
+      <p id="msg-login" class="mensagem"></p>
     </div>
+  </section>
 
-    <script src="./src/js/script.js"></script>
+  
+  <section id="galeria" class="secao">
+    <h2>Galeria de Imagens </h2>
+
+    <div class="slideshow">
+     
+      <img id="img-slide" src="" alt="Slide" />
+
+      <div class="controles">
+        <button onclick="anteriorSlide()">&#8592; Anterior</button>
+        <span id="contador-slide"></span>
+        <button onclick="proximoSlide()">Próximo &#8594;</button>
+      </div>
+
+    
+      <button onclick="pedirNome()">Clique para um Prompt</button>
+    </div>
+  </section>
+
+ 
+  <section id="eventos" class="secao">
+    <h2>Manipulação de Eventos com o DOM</h2>
+
+    <div class="area-eventos">
+
+     
+      <div class="card">
+        <h3>Evento: click</h3>
+        <div id="caixa-cor" class="caixa">Clique em mim!</div>
+        <button onclick="mudarCor()">Mudar Cor</button>
+      </div>
+
+      
+      <div class="card">
+        <h3>Evento: input (tempo real)</h3>
+        <input
+          type="text"
+          id="campo-texto"
+          placeholder="Digite algo..."
+          oninput="mostrarTexto()"
+        />
+        <p>Você digitou: <strong id="saida-texto">—</strong></p>
+      </div>
+
+   
+      <div class="card">
+        <h3>Evento: mouseover</h3>
+        <div
+          id="caixa-hover"
+          class="caixa"
+          onmouseover="entrarMouse()"
+          onmouseout="sairMouse()"
+        >
+          Passe o mouse aqui
+        </div>
+      </div>
+
+      
+      <div class="card">
+        <h3>Adicionar / Remover Elementos</h3>
+        <input type="text" id="novo-item" placeholder="Nome do item" />
+        <button onclick="adicionarItem()">Adicionar</button>
+        <ul id="lista-itens"></ul>
+      </div>
+
+    </div>
+  </section>
+
+  
+  <script src="src/js/script.js"></script>
+  <script src="src/js/login.js"></script>
+  <script src="src/js/galeria.js"></script>
+  <script src="src/js/eventos.js"></script>
+
 </body>
 </html>
